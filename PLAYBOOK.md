@@ -73,7 +73,7 @@ tokens a menos de 10% do salário).
 mkdir -p ~/projetos/2-20-inicio/{kit,tests,exemplo,fonte} && cd ~/projetos/2-20-inicio
 git init
 printf '"""Kit 2·20 Início (INEMA)."""\n' > kit/__init__.py
-printf '__pycache__/\n*.pyc\nminhas-*.csv\nfonte/*.mp4\nfonte/*.srt\n' > .gitignore
+printf '__pycache__/\n*.pyc\nminhas-*.csv\n' > .gitignore
 ```
 - **Conferência:** `python3 -c "import kit; print(kit.__doc__)"` → `Kit 2·20 Início (INEMA).`
 
@@ -83,12 +83,15 @@ printf '__pycache__/\n*.pyc\nminhas-*.csv\nfonte/*.mp4\nfonte/*.srt\n' > .gitign
 - No INEMA usamos o inemavox (`baixar_v1.py` usa o yt-dlp; `transcrever_v1.py` usa o Whisper). Fora dele, qualquer
   Whisper serve; o que importa é a saída `.srt` (legenda com tempo).
 ```bash
+mkdir -p ~/projetos/output/2-20-inicio-fonte          # fora do repo: o vídeo e a transcrição não vão para o git
 cd ~/projetos/inemavox
-python baixar_v1.py --url "https://www.youtube.com/watch?v=AMhMZsPBm-g" --outdir ~/projetos/2-20-inicio/fonte --quality 1080p
-python transcrever_v1.py --in ~/projetos/2-20-inicio/fonte/<video>.mp4 --outdir ~/projetos/2-20-inicio/fonte --whisper-model large-v3
+python3 baixar_v1.py --url "https://www.youtube.com/watch?v=AMhMZsPBm-g" --outdir ~/projetos/output/2-20-inicio-fonte --quality 1080p
+python3 transcrever_v1.py --in ~/projetos/output/2-20-inicio-fonte/video.mp4 --outdir ~/projetos/output/2-20-inicio-fonte --whisper-model large-v3
 ```
-- **Conferência:** `ls ~/projetos/2-20-inicio/fonte/*.srt` → um arquivo; `grep -c " --> " fonte/*.srt` → centenas de
-  trechos com tempo. (O `.gitignore` do passo 1 deixa o vídeo e a transcrição fora do git; publique só o resumo.)
+  Os scripts gravam `video.mp4` e `transcript.srt` (mais `transcript.txt` e `.json`) nessa pasta, e uma pasta de
+  trabalho `dub_work` ao lado dela.
+- **Conferência:** `grep -c " --> " ~/projetos/output/2-20-inicio-fonte/transcript.srt` → centenas de trechos com
+  tempo. No repo, `fonte/` guarda só o resumo em PDF.
 
 ### Passo 3 — A fonte única (`kit/dados.py`)
 - **Objetivo:** pôr TODO o conteúdo num arquivo só: a linha do turmoil, a leitura do INEMA separada, as falas
@@ -98,7 +101,7 @@ python transcrever_v1.py --in ~/projetos/2-20-inicio/fonte/<video>.mp4 --outdir 
 - **Quem:** 🤖 Claude Code/Codex, com 🧠 você conferindo cada fala no vídeo.
 - **Prompt:**
 ```text
-Leia a transcrição .srt da entrevista em fonte/ (com os minutos). Crie kit/dados.py com estas constantes:
+Leia a transcrição ~/projetos/output/2-20-inicio-fonte/transcript.srt (com os minutos). Crie kit/dados.py com estas constantes:
 FONTE, FONTE_URL; LINHA = lista de dicionários {prazo, o_que, fala, min, quem} com cada prazo que Gates deu
 (fala = trecho EXATO em inglês, min = minuto da fala, quem = "Gates"); LEITURA = a leitura do INEMA em texto,
 dizendo que é leitura e não fala de Gates; DIFICIL_ACORDAR = falas {fala, pt, min} sobre como é difícil convencer
