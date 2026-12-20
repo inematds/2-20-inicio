@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2·20 Início — Eu falo disso há anos. Agora Bill Gates também fala.</title>
+<meta name="description" content="Bill Gates prevê menos de 20 anos de turbulência com a IA. O kit grátis 2·20 Início mostra o que muda e quando, como acordar quem está perto e o que decidir no seu negócio.">
+<meta property="og:title" content="2·20 Início: eu falo disso há anos. Agora Bill Gates também fala.">
+<meta property="og:description" content="Como acordar você, a sua família e o seu negócio para os 2 anos de agitação. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/2-20-inicio/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/2-20-inicio/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/2-20-inicio/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/2-20-inicio/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.linha{list-style:none;margin:26px 0 0;padding:0}
+.linha li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.linha .pz{font:800 1.05rem/1.2 Sora,sans-serif;color:var(--amb)}
+.linha p{margin:0 0 6px}
+.fala{font-size:.93rem;color:var(--mut)}
+.fala q{font-style:italic}
+.min{display:inline-block;margin-left:6px;padding:.1em .5em;border-radius:6px;border:1px solid var(--line);font:600 .78rem Sora,sans-serif;color:var(--txt);font-style:normal}
+.leitura{margin-top:22px;padding:18px 20px;border-radius:14px;border:1px dashed var(--amb);background:var(--bg2)}
+.leitura h3{margin:0 0 8px}.leitura p{margin:0}
+.cz{min-height:210px;display:flex;flex-direction:column;gap:8px;justify-content:center;font-size:.88rem}
+.cz p{margin:0}
+.c1 .relogio{display:flex;align-items:center;gap:8px;font:700 .85rem Sora,sans-serif}
+.c1 .sino{font-size:1.4rem;display:inline-block}
+.c1 .relogio.cur .sino{animation:tremor .25s linear infinite}
+@keyframes tremor{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.c1 .relogio.cur .sino{animation:none}}
+.c1 .pp{padding:7px 10px;border-left:3px solid var(--line);background:var(--card);border-radius:0 8px 8px 0}
+.c1 .pp.on{border-left-color:var(--amb)}
+.c1 .pp b{display:block;font:700 .75rem Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.c1 .feito,.c3 .prox,.c2 .prox{font:600 .82rem Sora,sans-serif;text-align:center}
+.c2 .resps{display:flex;gap:6px;justify-content:center}
+.c2 .resps span{padding:5px 10px;border-radius:999px;border:1px solid var(--line);font:600 .8rem Sora,sans-serif}
+.c2 .resps .rs.on{border-color:var(--amb)}
+.c2 .trilho{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}
+.c2 .trilho .e{padding:8px 4px;text-align:center;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:.78rem}
+.scan .c2 .trilho .e{opacity:.5}
+.scan .c2 .trilho .e.aqui.on{opacity:1;border:2px solid var(--amb);font-weight:700}
+.c3 .col4{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.c3 .jan{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--card);display:flex;flex-direction:column;gap:4px;min-height:74px}
+.c3 .jan b{font:700 .7rem Sora,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--mut)}
+.c3 .jan span{font-size:.78rem;padding:3px 6px;border-radius:6px;background:var(--bg)}
+.c3 .jan span.cur{outline:1px solid var(--amb)}
+.c4 .mesa{position:relative;height:170px}
+.c4 .centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 14px;border-radius:12px;border:2px solid var(--amb);font:700 .85rem Sora,sans-serif;white-space:nowrap}
+.c4 .d{position:absolute;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:600 .78rem Sora,sans-serif}
+.c4 .d.cur{border-color:var(--amb)}
+.c4 .d1{left:4%;top:6%}.c4 .d2{right:4%;top:6%}.c4 .d3{left:0;bottom:8%}.c4 .d4{right:0;bottom:8%}.c4 .d5{left:50%;transform:translateX(-50%);bottom:0}
+.c4 .perg{font-style:italic;text-align:center}
+@media (max-width:640px){.linha li{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">⏰ 2·20 Início</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">4 partes</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">2·20 Início</span> <span class="esp">2 anos de agitação, até 20 de transição</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Eu falo disso há anos.</span> <span class="l">Bill Gates também fala.</span> <span class="l">Acorde você e os seus.</span></span>
+</h1>
+<p class="lead">Ao The Economist, Bill Gates previu menos de 20 anos de turbulência, com o trabalho de escritório mudando muito em uns 2 anos (ele admite 4). E disse que convencer as pessoas é muito mais difícil do que esperava. O 2·20 Início mostra o que muda, como avisar quem você ama e o que decidir no seu negócio.</p>
+</div>
+<figure class="f2"><img alt="Banner do 2·20 Início: hora de acordar, com um despertador tocando ao lado de um notebook" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#base">Ver o que Gates disse</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis. Começa com um pedido para colar no Claude, no ChatGPT ou no Gemini.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Cada fala de Gates vem com o minuto da entrevista, para você conferir.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>26 testes do kit passando em 20/12/2026.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Despertador tocando numa mesa de escritório, com um notebook aberto e a cidade ao amanhecer" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+
+
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você já concorda que a IA vai mudar o trabalho; falta mudar a sua semana, o seu negócio e convencer quem está perto.</strong> Este kit gratuito traz quatro coisas:</p>
+<ul class="tres-j">
+<li>a linha do turmoil: os prazos de Gates, cada um com a fala e o minuto;</li>
+<li>o despertador: como avisar a família, a equipe ou um sócio sem só dar medo;</li>
+<li>chat ou agente: 5 perguntas de sim ou não dizem onde você está e o próximo passo;</li>
+<li>o mapa do negócio: quando cada função muda e a decisão estratégica que ela pede.</li>
+</ul>
+<p class="mut">Não precisa programar. Tudo começa com um pedido que você cola na sua IA.</p>
+<h2 style="margin-top:44px">O que é o turmoil</h2>
+<p class="sub">Turmoil é a palavra em inglês que Gates usou: turbulência social, econômica e política. Ele diz que vem um período de menos de 20 anos dela antes de um mundo de abundância, e admite que pode ser mais longo. A leitura do INEMA: estamos entrando agora, com uns 2 anos de muita agitação e depois uma transição longa.</p>
+
+<p class="analogia"><b>Como no dia a dia:</b> a previsão de tempestade. Ninguém sabe a hora exata da chuva, mas quem ouviu o aviso fecha a janela e guarda o carro antes. Gates deu o aviso; o kit é o que você faz antes da chuva.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quem</p>
+<h2>É para você se…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Dono de uma loja de bairro atrás do balcão, com o notebook aberto e um caderno de contas" class="quem-img" height="507" loading="lazy" src="assets/quem-dono.jpg" width="760"/>
+<h3>Você tem um pequeno negócio</h3>
+<p>Atendimento, fechamento do mês, proposta comercial. Você quer saber qual dessas funções muda primeiro e o que decidir antes que o concorrente decida por você.</p>
+<p class="usa">Usa: o mapa do negócio e as 5 decisões</p></article>
+<article class="pub"><img alt="Profissional de escritório na mesa de trabalho, com o celular aberto numa conversa com a IA" class="quem-img" height="507" loading="lazy" src="assets/quem-escritorio.jpg" width="760"/>
+<h3>Você trabalha no escritório e só usa o chat</h3>
+<p>Você conversa com a IA quando lembra. Quer saber se ainda está no chat ou já no agente, e qual é o próximo degrau.</p>
+<p class="usa">Usa: chat ou agente</p></article>
+<article class="pub"><img alt="Pessoa na mesa da cozinha mostrando o notebook para alguém da família" class="quem-img" height="507" loading="lazy" src="assets/quem-acordar.jpg" width="760"/>
+<h3>Você avisa e ninguém escuta</h3>
+<p>A família, a equipe, um amigo. Você fala da IA, eles concordam e voltam à rotina. Você quer uma conversa curta que termine numa ação.</p>
+<p class="usa">Usa: o despertador</p></article>
+</div>
+</div></section>
+
+<section id="base"><div class="wrap">
+<p class="kicker">De onde vem</p>
+<h2>O que Bill Gates disse, com o minuto</h2>
+<p class="sub">Da <a href="https://www.youtube.com/watch?v=AMhMZsPBm-g" target="_blank" rel="noopener">entrevista completa ao The Economist</a> (The Insider), de dezembro de 2026. São estimativas pessoais dele, contadas a partir da entrevista, e ele admite errar por um fator de dois. A fala vai em inglês, como ele disse.</p>
+<ol class="linha">
+<li><span class="pz">já</span><div><p>Ataques digitais em nível nunca visto. Bancos, hospitais, água e energia serão atacados com sucesso.</p><p class="fala"><q lang="en">we're going to see now a lot of cyber attacks. I mean at a level never seen in history</q> <span class="min">02:42</span></p></div></li>
+<li><span class="pz">2 anos</span><div><p>Grande impacto nos empregos de escritório: contabilidade, atendimento, documentos. Programar já foi alcançado.</p><p class="fala"><q lang="en">these things are now better than I was at my peak at writing code</q> <span class="min">17:30</span></p></div></li>
+<li><span class="pz">4 anos</span><div><p>Grande impacto no trabalho manual. Ele admite errar por um fator de dois: 4 anos para o escritório e 6 para o manual.</p><p class="fala"><q lang="en">let's say I'm wrong by a factor of two ... four years for white collar and six years for blue collar</q> <span class="min">18:20</span></p></div></li>
+<li><span class="pz">5 anos</span><div><p>Sem cooperação séria entre EUA e China, a IA pode ser um saldo negativo nesse período.</p><p class="fala"><q lang="en">would have to take place for this next five years not to have AI be a net negative</q> <span class="min">1:03:18</span></p></div></li>
+<li><span class="pz">5 a 6 anos</span><div><p>Troca do código escrito por pessoas por código de IA, mais seguro. Até lá, o ataque leva vantagem.</p><p class="fala"><q lang="en">it could take five or six years to do that complete replacement</q> <span class="min">03:48</span></p></div></li>
+<li><span class="pz">6 anos</span><div><p>Forte reação dos governos sobre o setor de IA, se não houver resposta para o emprego.</p><p class="fala"><q lang="en">If you look at a six-year timeframe, yes.</q> <span class="min">40:06</span></p></div></li>
+<li><span class="pz">menos de 20 anos</span><div><p>Um período de "turbulência inacreditável" (turmoil) antes de chegar ao mundo da abundância. Ele admite que pode ser mais longo.</p><p class="fala"><q lang="en">I claim less than 20 years, but you can multiply to say it's longer. We have a period of unbelievable turmoil before we get to that world of abundance</q> <span class="min">21:51</span></p></div></li>
+</ol>
+<div class="leitura">
+<h3>A leitura do INEMA (não é fala de Gates)</h3>
+<p>Estamos entrando agora: uns 2 anos de muita agitação, quando o trabalho de tela muda primeiro, e depois uma transição de até uns 20 anos, ao fim da qual as coisas podem estabilizar. Gates não promete isso: ele diz que o caso padrão é não gerirmos bem a transição (39:09). Por isso a preparação é agora.</p>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner do 2·20 Início com seis cartões: a linha do turmoil, o despertador, do chat ao agente, o mapa do negócio, as 5 decisões e o pedido para a IA" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como funciona</p>
+<h2>Do aviso de Gates à sua decisão, em 5 passos</h2>
+<p class="sub">Cabe numa tarde. Refaça as 5 perguntas do passo 2 daqui a 3 meses para ver se você subiu.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Leia a linha do turmoil</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Os prazos de Gates, do "já" aos "menos de 20 anos", cada um com a fala e o minuto da entrevista.</p></div>
+<p class="porque"><span>Por quê</span> Quem avisa precisa do fato exato; o exagero tira a credibilidade.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Veja se você está no chat ou no agente</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Responde 5 perguntas de sim ou não sobre como usa a IA no trabalho.</p></div>
+<div class="quem"><span class="tag prog">O programa</span><p>Diz o seu estágio (dormindo, no chat, no meio do caminho ou no agente) e o próximo passo.</p></div>
+<p class="porque"><span>Por quê</span> Não dá para acordar os outros dormindo. Você começa por você.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Liste as funções do seu negócio</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Diz o que o seu negócio ou o seu trabalho faz.</p></div>
+<div class="quem"><span class="tag ia">A IA</span><p>Ajuda a separar cada função: é de tela, física ou de relação entre pessoas; dá para conferir o resultado; é custo ou traz receita.</p></div>
+<p class="porque"><span>Por quê</span> São essas respostas que dizem quando cada função muda.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>O kit monta o mapa, e você decide</h3></header>
+<div class="quem"><span class="tag prog">O programa</span><p>Mostra a janela de mudança de cada função, a pergunta estratégica dela e uma ação para os próximos 30 dias.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Decide: corto, realoco a pessoa ou uso a folga para crescer? E por que o cliente ainda me pagaria?</p></div>
+<p class="porque"><span>Por quê</span> A decisão é de negócio, não de tecnologia. Ninguém toma por você.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>Acorde uma pessoa</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Escolhe quem (dono de negócio, quem trabalha em escritório, alguém da família ou um estudante) e leva a conversa de 5 minutos, que fecha com uma ação de 7 dias.</p></div>
+<p class="porque"><span>Por quê</span> Gates diz que convencer é muito mais difícil do que esperava. Conversa com ação funciona melhor que medo.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">As 4 partes</p>
+<h2>Acordar, sair do chat, adaptar o negócio e decidir</h2>
+<p class="sub">A primeira parte é o tema do kit: acordar as pessoas. As outras três dizem para o que acordar: os três eixos da mudança.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="5" data-ms="900"><div class="ctl"><span>A conversa com a Ana, da família</span><button data-btn="" type="button">Pausar</button></div><div class="cz c1"><div class="relogio" data-at="0"><span class="sino">⏰</span><b>5 minutos</b></div><p class="pp" data-at="1"><b>1 · A função dela</b>"Você fecha a planilha do mês toda sexta. Vamos ver a IA fazer?"</p><p class="pp" data-at="2"><b>2 · O fato</b>"Bill Gates diz: 2 anos para o escritório mudar muito. Ele admite 4."</p><p class="pp" data-at="3"><b>3 · A ação</b>"Esta semana: 30 minutos juntos, uma tarefa real dela com a IA."</p><p class="feito" data-at="4">✓ Terminou numa ação, não em medo</p></div></div>
+<div class="jl-txt">
+<p class="num">Parte 1</p>
+<h3>O despertador</h3>
+<p class="bom">Avisar sem só dar medo, e terminar numa ação.</p>
+<p>Três passos: uma tarefa que a pessoa faz toda semana (a IA já faz com qualidade, mais rápido e mais barato? mostre na frente dela); um fato com fonte, sem exagero; e uma ação que caiba em 7 dias. A conversa vem pronta para dono de negócio, quem trabalha em escritório, família e estudante.</p>
+<p class="analogia"><b>Como no dia a dia:</b> o despertador não explica o dia. Ele toca e você levanta.</p>
+<ul class="chips"><li>3 passos</li><li>4 conversas prontas</li><li>ação de 7 dias</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="7" data-ms="750"><div class="ctl"><span>As 5 perguntas, um exemplo</span><button data-btn="" type="button">Pausar</button></div><div class="cz c2"><div class="resps"><span class="rs" data-at="0">sim</span><span class="rs" data-at="1">sim</span><span class="rn" data-at="2">não</span><span class="rn" data-at="3">não</span><span class="rn" data-at="4">não</span></div><div class="trilho"><span class="e">dormindo</span><span class="e aqui" data-at="5">no chat</span><span class="e">no meio</span><span class="e">no agente</span></div><p class="prox" data-at="6">Próximo passo: pedir uma tarefa inteira e conferir o resultado.</p></div></div>
+<div class="jl-txt">
+<p class="num">Parte 2</p>
+<h3>Do chat ao agente</h3>
+<p class="bom">Sair da conversa e entregar tarefas: no terminal você passa a dominar a IA.</p>
+<p>No chat, você pede respostas e repete o pedido toda vez. No agente, você entrega a tarefa inteira e confere, o roteiro mora num arquivo e a IA trabalha nos seus arquivos pelo terminal (a janela de texto do computador), com o Claude Code ou o Codex. Para subir: o <a href="https://inematds.github.io/roadmap2027/guia/" target="_blank" rel="noopener">Roadmap 2027</a> e a <a href="https://inematds.github.io/revolucao-2-20/guia/" target="_blank" rel="noopener">Revolução 2·20</a>.</p>
+<p class="analogia"><b>Como no dia a dia:</b> perguntar o caminho ao frentista ou entregar a chave ao motorista e conferir a chegada.</p>
+<ul class="chips"><li>5 perguntas de sim ou não</li><li>4 estágios</li><li>o próximo passo</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="7" data-ms="800"><div class="ctl"><span>O negócio de exemplo do kit</span><button data-btn="" type="button">Pausar</button></div><div class="cz c3"><div class="col4"><div class="jan"><b>1ª janela · 2 a 4 anos</b><span data-at="0">Fechamento contábil do mês</span><span data-at="1">Atendimento por WhatsApp e telefone</span></div><div class="jan"><b>2ª janela · depois</b><span data-at="2">Propostas comerciais</span><span data-at="3">Posts e anúncios</span></div><div class="jan"><b>Física · 4 a 6 anos</b><span data-at="4">Entrega e estoque</span></div><div class="jan"><b>Escolha · você decide</b><span data-at="5">Consultoria ao cliente</span></div></div><p class="prox" data-at="6">Cada função sai com a pergunta e a ação de 30 dias.</p></div></div>
+<div class="jl-txt">
+<p class="num">Parte 3</p>
+<h3>O seu negócio</h3>
+<p class="bom">Cada função tem uma janela de mudança. Saiba qual muda primeiro.</p>
+<p>Para Gates, uma função vira IA quando a IA faz melhor, mais rápido e com tokens (o que se paga pelo uso da IA) a menos de 10% do salário. Tela com resultado que dá para conferir muda primeiro; tela difícil de conferir, depois; trabalho físico, em 4 a 6 anos; relação entre pessoas é escolha sua.</p>
+<p class="analogia"><b>Como no dia a dia:</b> numa reforma, você mexe primeiro no cômodo que vai ser usado antes.</p>
+<ul class="chips"><li>4 janelas</li><li>a pergunta de cada função</li><li>ação de 30 dias</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="6" data-ms="900"><div class="ctl"><span>As 5 decisões do dono</span><button data-btn="" type="button">Pausar</button></div><div class="cz c4"><div class="mesa"><span class="centro">Seu negócio</span><span class="d d1" data-at="0">Valor</span><span class="d d2" data-at="1">Equipe</span><span class="d d3" data-at="2">Continuidade</span><span class="d d4" data-at="3">Dependência</span><span class="d d5" data-at="4">Tempo</span></div><p class="perg" data-at="5">"Você está agindo como se tivesse 20 anos ou 2?"</p></div></div>
+<div class="jl-txt">
+<p class="num">Parte 4</p>
+<h3>As decisões estratégicas</h3>
+<p class="bom">As mudanças que importam não são técnicas: são de valor, equipe, continuidade, dependência e tempo.</p>
+<p>Valor: o que o cliente paga hoje que a IA fará de graça? Equipe: quem vai operar agentes, e quando começa a aprender? Continuidade: se um ataque digital parar o sistema, o negócio continua? (veja o kit <a href="https://github.com/inematds/pcn-pcv" target="_blank" rel="noopener">PCN e PCV</a>). Dependência: o que acontece se as regras da sua IA mudarem? Tempo: a transição é longa, mas a primeira janela é curta.</p>
+<p class="analogia"><b>Como no dia a dia:</b> trocar o pneu é técnico; decidir se você ainda faz entregas de carro daqui a 5 anos é estratégico.</p>
+<ul class="chips"><li>5 perguntas</li><li>valem para qualquer negócio</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>O despertador</th><th>Do chat ao agente</th><th>O seu negócio</th><th>As decisões</th></tr></thead>
+<tbody>
+<tr><th>Para quê</th><td>acordar uma pessoa</td><td>saber onde você está</td><td>saber o que muda primeiro</td><td>decidir antes do concorrente</td></tr>
+<tr><th>Você faz</th><td>escolhe a pessoa e conversa</td><td>responde 5 perguntas</td><td>lista as funções</td><td>responde 5 perguntas</td></tr>
+<tr><th>Sai com</th><td>uma ação de 7 dias para ela</td><td>o estágio e o próximo passo</td><td>o mapa com janela e ação de 30 dias</td><td>as escolhas de valor, equipe, continuidade, dependência e tempo</td></tr>
+<tr><th>O que Gates disse</th><td>convencer é muito mais difícil do que ele esperava (1:07:16)</td><td>a IA já programa melhor do que ele no auge (17:30)</td><td>qualidade, velocidade e tokens a menos de 10% do salário (17:30–18:20)</td><td>bancos e hospitais serão atacados com sucesso (02:42)</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Duas perguntas antes de avisar alguém</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Então eu tenho 2 anos?</h3>
+<p class="sub">Não. 2 anos é uma estimativa de Gates, e ele admite errar por um fator de dois. E a transição que estabiliza em até 20 anos é leitura do INEMA, não dele.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que Gates disse</h3>
+<ul class="lista sim">
+<li><div><strong>2 anos para o escritório, 4 para o manual</strong><span>e admite 4 e 6 (18:20).</span></div></li>
+<li><div><strong>Menos de 20 anos de turmoil</strong><span>e admite que pode ser mais longo (21:51).</span></div></li>
+<li><div><strong>O caso padrão é não gerirmos bem a transição</strong><span>(39:09).</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>A leitura do INEMA</h3>
+<ul class="lista">
+<li><div><strong>Estamos entrando agora</strong><span>com uns 2 anos de muita agitação.</span></div></li>
+<li><div><strong>Depois, uma transição longa</strong><span>de até uns 20 anos, ao fim da qual as coisas podem estabilizar.</span></div></li>
+<li><div><strong>Gates não promete que estabiliza</strong><span>por isso a preparação é agora.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> a placa diz "previsão de entrega: 2 meses", e a obra pode levar 4. Quem depende da rua não planeja pela data da placa; planeja pelo que vai mudar.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Por que é tão difícil acordar as pessoas?</h3>
+<p class="sub">O próprio Gates diz que não sabe. Duas falas dele na entrevista:</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que Gates disse</h3>
+<p class="fala"><q lang="en">I don't know why it's so hard to get across to people how profound that is</q> <span class="min">19:09</span></p>
+<p class="mut">Não sei por que é tão difícil fazer as pessoas entenderem o quanto isso é profundo.</p>
+<p class="fala"><q lang="en">convincing people of how different this thing is, it's much harder than I expected</q> <span class="min">1:07:16</span></p>
+<p class="mut">Convencer as pessoas de como isso é diferente é muito mais difícil do que eu esperava.</p>
+</div>
+<div class="bloco">
+<h3>Os 3 erros de quem avisa</h3>
+<ul class="lista">
+<li><div><strong>Comparar com o PC ou com a internet.</strong><span>Gates diz que nenhuma comparação com o passado serve (1:06:32). Diga: é a primeira tecnologia que faz o trabalho de pensar.</span></div></li>
+<li><div><strong>Falar do futuro em geral.</strong><span>A pessoa concorda e volta à rotina. Mostre a função DELA.</span></div></li>
+<li><div><strong>Dar medo sem dar uma ação.</strong><span>Ouvir "você não vai ter emprego" desanima antes de acontecer, diz Gates (22:33). Feche com uma ação de 7 dias.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> quem grita "incêndio" sem dizer onde fica a saída cria pânico. Quem aponta a porta tira todo mundo do prédio.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de começar</p>
+<h2>O que você precisa ter, e o que o kit não promete</h2>
+<p class="sub"><strong>Só quer o plano?</strong> O <a href="#comecar">pedido</a> funciona em qualquer IA de conversa, sem instalar nada.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>Uma IA de conversa.</strong><span>O Claude, o ChatGPT ou o Gemini, na versão grátis ou paga.</span></div></li>
+<li><div><strong>Para rodar o kit no computador: o Claude Code ou o Codex.</strong><span>São IAs que mexem em arquivos e rodam programas no seu computador, sempre pedindo licença. O kit usa Python 3.8 ou mais novo (a linguagem em que foi escrito); a IA instala se faltar. Testado em Linux com Python 3.12 em 20/12/2026.</span></div></li>
+<li><div><strong>Uma tarde e a lista do que o seu negócio faz.</strong><span>Sem conta nova e sem serviço pago.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O kit não promete</h3>
+<ul class="lista">
+<li><div><strong>Salvar o seu emprego ou o seu negócio.</strong><span>Ele mostra o que muda e pede decisões; quem decide é você.</span></div></li>
+<li><div><strong>Datas.</strong><span>Os prazos são estimativas de Gates, e ele admite errar por um fator de dois.</span></div></li>
+<li><div><strong>Que tudo estabiliza em 20 anos.</strong><span>Isso é leitura do INEMA. Gates diz que pode ser mais longo e que o caso padrão é não gerirmos bem a transição.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Na prática</p>
+<h2>Para começar, cole este pedido na sua IA</h2>
+<ol class="tres">
+<li><p>Abra o Claude, o ChatGPT ou o Gemini, no navegador ou no app.</p></li>
+<li><p>Cole o pedido. A IA faz as perguntas sobre o seu trabalho ou o seu negócio, uma de cada vez.</p></li>
+<li><p>Responda. No fim ela entrega UMA ação para os próximos 7 dias e um plano de 30.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Bill Gates disse ao The Economist que vem um período de menos de 20 anos de turbulência antes da abundância, com grande impacto nos empregos de escritório em uns 2 anos (ele admite 4) e no trabalho manual em uns 4 (ele admite 6). Uma função vira IA quando a IA faz com mais qualidade, mais rápido e com tokens custando menos de 10% do salário.
+
+Me ajude a me preparar, uma pergunta de cada vez:
+1. Pergunte o que eu faço (ou o que o meu negócio faz) e liste as funções principais.
+2. Para cada função, diga se é de tela e conferível, de tela e difícil de conferir, física ou de relação entre pessoas, e qual janela de mudança ela tem.
+3. Para cada uma, me faça a pergunta estratégica: se for custo, corto, realoco ou cresço? Se for receita, por que o cliente ainda me pagaria se fizesse sozinho com IA?
+4. Pergunte se eu uso a IA só no chat ou já com agentes, e diga o próximo passo.
+5. No fim, me dê UMA ação para os próximos 7 dias e um plano de 30 dias.
+Não invente números nem prazos que não estejam aqui. Diga quando algo for opinião sua.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia <a href="#base">o que Gates disse</a>, com o minuto de cada fala, e cole o pedido acima. Nada para instalar.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: o kit é uma pasta de arquivos. O repositório é <a href="https://github.com/inematds/2-20-inicio" target="_blank" rel="noopener">github.com/inematds/2-20-inicio</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/2-20-inicio/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/2-20-inicio/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Vídeos</p>
+<h2>Veja o projeto em vídeo</h2>
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+<!-- VIDEOS:FIM -->
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Conferido na entrevista e nos testes</h2>
+<div class="numeros">
+<div class="numero"><b>7 prazos</b><span>de Gates, cada um com a fala original e o minuto, conferidos na transcrição da entrevista.</span></div>
+<div class="numero"><b>26 testes</b><span>do kit passando em 20/12/2026, entre eles: cada prazo tem fala e minuto, e a leitura do INEMA fica separada.</span></div>
+<div class="numero"><b>&lt; 10%</b><span>do salário: o custo dos tokens no limiar de Gates para uma função virar IA (17:30–18:20). Só o custo dos tokens.</span></div>
+<div class="numero"><b>2×</b><span>é quanto Gates admite errar: 4 anos para o escritório e 6 para o manual (18:20).</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fonte: <a href="https://www.youtube.com/watch?v=AMhMZsPBm-g" target="_blank" rel="noopener">The full Bill Gates interview: the AI risks no government is ready for</a>, The Economist, dezembro de 2026 (em inglês). Testes: pasta tests do kit.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas antes de começar</h2>
+<div class="faq">
+<details><summary>Preciso programar?</summary><p>Não. Cole o pedido em qualquer IA de conversa. Para rodar o kit no computador, o Claude Code ou o Codex faz por você, pedindo licença.</p></details>
+<details><summary>Custa alguma coisa?</summary><p>O kit é grátis e aberto. A IA trabalha pela sua conta, grátis ou paga.</p></details>
+<details><summary>Bill Gates disse mesmo isso?</summary><p>Sim, na entrevista ao The Economist. Cada fala do kit tem o minuto; você confere no <a href="https://www.youtube.com/watch?v=AMhMZsPBm-g" target="_blank" rel="noopener">vídeo</a>.</p></details>
+<details><summary>O kit diz se o meu emprego vai acabar?</summary><p>Não. Ele mostra, pelo critério de Gates, quando cada função tende a mudar e a decisão que ela pede. Não promete nada sobre o seu emprego.</p></details>
+<details><summary>E se eu já uso agentes?</summary><p>Então a sua vez é acordar os outros. O despertador traz a conversa pronta para dono de negócio, quem trabalha em escritório, família e estudante.</p></details>
+<details><summary>O que ficou de fora da entrevista?</summary><p>Bioterrorismo em detalhe e temas pessoais e políticos que não ajudam você a se preparar. A entrevista inteira está no link acima.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Quem é a primeira pessoa que você vai acordar esta semana?</h2>
+<p>O kit 2·20 Início é grátis no inema.club, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido</a></div>
+<p class="tresv"><a href="https://inematds.github.io/roadmap2027/guia/" target="_blank" rel="noopener">Roadmap 2027</a><a href="https://inematds.github.io/revolucao-2-20/guia/" target="_blank" rel="noopener">Revolução 2·20</a><a href="https://github.com/inematds/pcn-pcv" target="_blank" rel="noopener">PCN e PCV</a><a href="https://github.com/inematds/2-20-inicio/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a><a href="https://github.com/inematds/2-20-inicio" target="_blank" rel="noopener">O kit no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>2·20 Início · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/2-20-inicio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='2-20-inicio-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
