@@ -1,7 +1,7 @@
 """Fonte única do kit 2-20-inicio.
 
 Tudo o que é de Bill Gates vem da entrevista ao The Economist ("The full Bill Gates interview: the AI risks no
-government is ready for", https://www.youtube.com/watch?v=AMhMZsPBm-g), conferido na transcrição, com o minuto.
+government is ready for", https://www.youtube.com/watch?v=AMhMZsPBm-g), conferido na transcrição local (Whisper large-v3), com o minuto.
 O que é leitura do INEMA está marcado como leitura (campo "quem").
 """
 
@@ -38,7 +38,7 @@ LINHA = [
         "prazo": "5 anos",
         "o_que": "Sem cooperação séria entre EUA, China e outros, a IA pode ser um saldo negativo para a "
                  "humanidade nesse período.",
-        "fala": "something impressive ... would have to take place for this next 5 years not to have AI be a net negative",
+        "fala": "would have to take place for this next five years not to have AI be a net negative",
         "min": "1:03:18",
         "quem": "Gates",
     },
@@ -53,14 +53,15 @@ LINHA = [
     {
         "prazo": "6 anos",
         "o_que": "Forte reação dos governos sobre o setor de IA, se não houver resposta para o emprego.",
-        "fala": "Is that likely if you look at a six-year time frame? Yes.",
+        "fala": "If you look at a six-year timeframe, yes.",
         "min": "40:06",
         "quem": "Gates",
     },
     {
         "prazo": "menos de 20 anos",
-        "o_que": "Um período de \"turbulência inacreditável\" (turmoil) antes de chegar ao mundo da abundância.",
-        "fala": "we have a period and I'd claim less than 20 years ... of unbelievable turmoil before we get to that world of abundance",
+        "o_que": "Um período de \"turbulência inacreditável\" (turmoil) antes de chegar ao mundo da abundância. "
+                 "Ele admite que pode ser mais longo.",
+        "fala": "I claim less than 20 years, but you can multiply to say it's longer. We have a period of unbelievable turmoil before we get to that world of abundance",
         "min": "21:51",
         "quem": "Gates",
     },

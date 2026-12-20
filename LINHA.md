@@ -7,10 +7,10 @@ Fonte: [Bill Gates ao The Economist (The Insider), dezembro de 2026](https://www
 | já | Ataques digitais em nível nunca visto: agentes de IA dão a atacantes pouco sofisticados a capacidade dos melhores. Bancos, hospitais, água e energia serão atacados com sucesso. | "we're going to see now a lot of cyber attacks. I mean at a level never seen in history" | 02:42 |
 | 2 anos | Grande impacto nos empregos de escritório (contabilidade, atendimento, processamento de documentos). Programação já foi a primeira profissão alcançada. | "these things are now better than I was at my peak at writing code" | 17:30 |
 | 4 anos | Grande impacto no trabalho manual. Gates admite errar por um fator de dois: 4 anos para o escritório e 6 para o manual, e mesmo assim "um mundo ultra diferente". | "let's say I'm wrong by a factor of two ... four years for white collar and six years for blue collar" | 18:20 |
-| 5 anos | Sem cooperação séria entre EUA, China e outros, a IA pode ser um saldo negativo para a humanidade nesse período. | "something impressive ... would have to take place for this next 5 years not to have AI be a net negative" | 1:03:18 |
+| 5 anos | Sem cooperação séria entre EUA, China e outros, a IA pode ser um saldo negativo para a humanidade nesse período. | "would have to take place for this next five years not to have AI be a net negative" | 1:03:18 |
 | 5 a 6 anos | Troca do código escrito por pessoas por código escrito por IA, sem as falhas de segurança de hoje. Até lá, o ataque leva vantagem sobre a defesa. | "it could take five or six years to do that complete replacement" | 03:48 |
-| 6 anos | Forte reação dos governos sobre o setor de IA, se não houver resposta para o emprego. | "Is that likely if you look at a six-year time frame? Yes." | 40:06 |
-| menos de 20 anos | Um período de "turbulência inacreditável" (turmoil) antes de chegar ao mundo da abundância. | "we have a period and I'd claim less than 20 years ... of unbelievable turmoil before we get to that world of abundance" | 21:51 |
+| 6 anos | Forte reação dos governos sobre o setor de IA, se não houver resposta para o emprego. | "If you look at a six-year timeframe, yes." | 40:06 |
+| menos de 20 anos | Um período de "turbulência inacreditável" (turmoil) antes de chegar ao mundo da abundância. Ele admite que pode ser mais longo. | "I claim less than 20 years, but you can multiply to say it's longer. We have a period of unbelievable turmoil before we get to that world of abundance" | 21:51 |
 
 São estimativas pessoais dele, contadas a partir da entrevista. Ele admite errar por um fator de dois.
 
