@@ -1,0 +1,99 @@
+# 2·20 Início — os 2 anos de agitação e os 20 de transição
+
+[![2·20 Início: Bill Gates também fala agora. Como acordar você e o seu negócio](guia/assets/banner.jpg)](https://inematds.github.io/2-20-inicio/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+## O que é
+
+Eu falo disso há anos. Agora Bill Gates também fala: ao The Economist, ele previu **menos de 20 anos de turbulência
+(turmoil)** antes de um mundo de abundância, com grande impacto nos empregos de escritório em uns **2 anos** e no
+trabalho manual em uns **4**. Este kit grátis do INEMA mostra esses prazos com o minuto de cada fala, ensina a
+**acordar as pessoas** sem só dar medo, diz se você está no **chat ou já nos agentes** e monta o **mapa estratégico
+do seu negócio**: o que muda, quando, e a decisão que você precisa tomar. Não precisa programar: comandos prontos
+com Python 3.
+
+## 📖 Guia de uso
+
+Guia completo (landing + passo a passo): **https://inematds.github.io/2-20-inicio/guia/**
+
+## 🛠️ Construir do zero
+
+Da pasta vazia ao kit funcionando, com os prompts para o Claude Code ou o Codex: **[PLAYBOOK.md](PLAYBOOK.md)**.
+
+## Sem terminal? Cole isto na sua IA
+
+```bash
+python3 -m kit pedido
+```
+
+O pedido faz as perguntas sobre o seu trabalho ou negócio, uma de cada vez, e entrega uma ação de 7 dias e um plano
+de 30. O texto completo também está no guia, com o botão "Copiar".
+
+---
+
+## O processo, do início ao fim
+
+| passo | o quê | comando | quem |
+|---|---|---|---|
+| 1 | Ler a linha do turmoil: os prazos de Gates, com o minuto | `python3 -m kit linha` | 🧠 você |
+| 2 | Ver se você está no chat ou no agente (5 perguntas) | `python3 -m kit chat-agente` | 🧠 você + ⚙️ kit |
+| 3 | Listar as funções do seu negócio num CSV (a IA ajuda) | copiar `exemplo/negocio.csv` → `minhas-funcoes.csv` | 🧠 você + 🤖 IA |
+| 4 | Gerar o mapa estratégico | `python3 -m kit negocio minhas-funcoes.csv > mapa.md` | ⚙️ kit |
+| 5 | Decidir: corto, realoco ou cresço; por que o cliente ainda me paga | ler `mapa.md` | 🧠 você |
+| 6 | Acordar alguém: a conversa de 5 minutos pronta | `python3 -m kit acordar --perfil familia` | 🧠 você |
+| 7 | Subir até o terminal e os agentes | [Revolução 2·20](https://inematds.github.io/revolucao-2-20/guia/) · [Roadmap 2027](https://inematds.github.io/roadmap2027/guia/) | 🧠 você + 🤖 IA |
+| 8 | Refazer daqui a 3 meses | `python3 -m kit chat-agente` | 🧠 você |
+
+## Começar em 1 minuto
+
+```bash
+git clone https://github.com/inematds/2-20-inicio && cd 2-20-inicio
+python3 -m kit linha
+python3 -m kit chat-agente --respostas ssnnn
+python3 -m kit negocio exemplo/negocio.csv
+python3 -m kit acordar --perfil dono
+python3 -m unittest discover -s tests      # 26 testes
+```
+
+## Instalação técnica
+
+- **Pré-requisito:** Python 3.8 ou mais novo. Nada para instalar com pip.
+- **Testes:** `python3 -m unittest discover -s tests` (26 testes: a linha tem fala e minuto em cada item e separa a
+  leitura do INEMA; o `LINHA.md` está em dia; os 4 perfis do despertador; os estágios do chat → agente; as janelas
+  do negócio, os erros de CSV e as 5 perguntas estratégicas; o pedido não inventa).
+
+| arquivo | o quê |
+|---|---|
+| `kit/dados.py` | a fonte única: a linha do turmoil com falas e minutos, o despertador, as perguntas, as janelas do negócio |
+| `kit/nucleo.py` | a lógica dos comandos |
+| `python3 -m kit linha` | os prazos de Gates e a leitura do INEMA, separada |
+| `python3 -m kit acordar [--perfil dono\|funcionario\|familia\|estudante]` | os 3 erros de quem avisa, o despertador em 3 passos e a conversa pronta |
+| `python3 -m kit chat-agente [--respostas ssnnn]` | 5 perguntas → dormindo, no chat, no meio do caminho ou no agente |
+| `python3 -m kit negocio <csv>` | o mapa estratégico (markdown): janela de cada função, a pergunta e a ação de 30 dias |
+| `python3 -m kit pedido` | o pedido para colar no Claude, ChatGPT ou Gemini |
+| `LINHA.md` | a linha em texto (gerado: `python3 -m kit markdown > LINHA.md`) |
+| `exemplo/negocio.csv` | um negócio fictício para testar |
+| `fonte/Bill_Gates_Turmoil_INEMA.pdf` | o resumo INEMA da entrevista (6 páginas) |
+
+**O CSV do negócio** tem 4 colunas: `funcao`, `tipo` (`tela`, `fisico` ou `relacao`), `conferivel` (`s` se dá para
+conferir se ficou bom) e `lado` (`custo` ou `receita`).
+
+## Como o kit decide
+
+- **Primeira janela (2 a 4 anos):** função de tela cujo resultado dá para conferir. Gates diz que uma função vira IA
+  quando ela faz com mais qualidade, mais rápido e com tokens a menos de 10% do salário.
+- **Segunda janela:** tela, mas difícil de conferir. Muda depois e com mais supervisão.
+- **Janela física (4 a 6 anos):** Gates fala em 4 anos para o trabalho manual e admite 6.
+- **Escolha:** relação entre pessoas. Gates diz que grupos vão escolher onde não usar IA.
+- As janelas e as ações são leitura do INEMA; os prazos são de Gates.
+
+## Baseado em
+
+[The full Bill Gates interview: the AI risks no government is ready for](https://www.youtube.com/watch?v=AMhMZsPBm-g),
+The Economist (The Insider), dezembro de 2026. Cada fala do kit tem o minuto em [LINHA.md](LINHA.md). Ficaram de fora,
+de propósito, bioterrorismo em detalhe e temas pessoais e políticos que não ajudam você a se preparar.
+
+## Licença
+
+MIT. Grátis no [inema.club](https://inema.club).

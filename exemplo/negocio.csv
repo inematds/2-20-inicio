@@ -1,0 +1,7 @@
+funcao,tipo,conferivel,lado
+Fechamento contábil do mês,tela,s,custo
+Atendimento por WhatsApp e telefone,tela,s,custo
+Propostas comerciais,tela,n,receita
+Consultoria ao cliente,relacao,n,receita
+Entrega e estoque,fisico,n,custo
+Posts e anúncios,tela,n,custo
