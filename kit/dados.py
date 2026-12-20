@@ -176,10 +176,11 @@ ESTAGIOS = [
                      "`python3 -m kit acordar --perfil familia` e leve a conversa para alguém."),
 ]
 
-# Negócio: tipos de função e a janela de Gates para cada um.
+# Negócio: tipos de função e a janela de cada um (leitura do INEMA a partir do limiar e dos prazos de Gates).
 JANELAS = {
     ("tela", True): ("primeira janela", "2 a 4 anos",
-                     "É o critério de Gates: função de tela onde dá para conferir o resultado passa no limiar primeiro."),
+                     "Leitura do INEMA a partir do limiar de Gates: função de tela onde dá para conferir o resultado "
+                     "tende a passar no limiar primeiro."),
     ("tela", False): ("segunda janela", "depois da primeira",
                       "Tela sem resultado fácil de conferir também muda, mas mais devagar e com mais supervisão."),
     ("fisico", True): ("janela física", "4 a 6 anos",

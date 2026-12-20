@@ -126,7 +126,7 @@ def pedido():
         "",
         "---",
         "Bill Gates disse ao The Economist que vem um período de menos de 20 anos de turbulência antes da",
-        "abundância, com grande impacto nos empregos de escritório em uns 2 anos (ele admite 4) e no trabalho",
+        "abundância (ele admite que pode ser mais), com grande impacto nos empregos de escritório em uns 2 anos (ele admite 4) e no trabalho",
         "manual em uns 4 (ele admite 6). Uma função vira IA quando a IA faz com mais qualidade, mais rápido e",
         "com tokens custando menos de 10% do salário.",
         "",

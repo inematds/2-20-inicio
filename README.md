@@ -21,13 +21,10 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/2-20-inici
 
 Da pasta vazia ao kit funcionando, com os prompts para o Claude Code ou o Codex: **[PLAYBOOK.md](PLAYBOOK.md)**.
 
-## Sem terminal? Cole isto na sua IA
+## Sem terminal? Cole o pedido na sua IA
 
-```bash
-python3 -m kit pedido
-```
-
-O pedido faz as perguntas sobre o seu trabalho ou negócio, uma de cada vez, e entrega uma ação de 7 dias e um plano
+No guia, o botão "Copiar o pedido" copia o texto para você colar no Claude, no ChatGPT ou no Gemini
+(quem tem o kit também o vê com `python3 -m kit pedido`). O pedido faz as perguntas sobre o seu trabalho ou negócio, uma de cada vez, e entrega uma ação de 7 dias e um plano
 de 30. O texto completo também está no guia, com o botão "Copiar".
 
 ---

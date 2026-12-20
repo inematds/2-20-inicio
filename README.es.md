@@ -21,13 +21,10 @@ Guía completa (página de presentación + instrucciones paso a paso): **https:/
 
 De una carpeta vacía a un kit que funciona, con los prompts para Claude Code o Codex: **[PLAYBOOK.md](PLAYBOOK.md) (en portugués)**.
 
-## ¿Sin terminal? Pega esto en tu IA
+## ¿Sin terminal? Pega la instrucción en tu IA
 
-```bash
-python3 -m kit pedido
-```
-
-La instrucción hace preguntas sobre tu trabajo o negocio, una por una, y te propone una acción de 7 días y un plan
+En la guía, el botón "Copiar la instrucción" copia el texto para pegarlo en Claude, ChatGPT o Gemini
+(si tienes el kit, también la ves con `python3 -m kit pedido`). La instrucción hace preguntas sobre tu trabajo o negocio, una por una, y te propone una acción de 7 días y un plan
 de 30. El texto completo también está en la guía, con el botón «Copiar».
 
 ---

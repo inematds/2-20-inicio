@@ -21,13 +21,10 @@ Full guide (landing page + walkthrough) at **https://inematds.github.io/2-20-ini
 
 Go from an empty folder to a working kit with prompts for Claude Code or Codex in **[PLAYBOOK.md](PLAYBOOK.md) (in Portuguese)**.
 
-## No terminal? Paste this into your AI assistant
+## No terminal? Paste the prompt into your AI
 
-```bash
-python3 -m kit pedido
-```
-
-The prompt asks about your work or business one question at a time and gives you a 7-day action and a
+In the guide, the "Copy the prompt" button copies the text for you to paste into Claude, ChatGPT or Gemini
+(if you have the kit, you can also see it with `python3 -m kit pedido`). The prompt asks about your work or business one question at a time and gives you a 7-day action and a
 30-day plan. The full text is also in the guide, where you can use the "Copy" button.
 
 ---
