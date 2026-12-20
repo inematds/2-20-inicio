@@ -53,7 +53,7 @@ python3 -m kit linha
 python3 -m kit chat-agente --respostas ssnnn
 python3 -m kit negocio exemplo/negocio.csv
 python3 -m kit acordar --perfil dono
-python3 -m unittest discover -s tests      # 26 testes
+python3 -m unittest discover -s tests      # 26 tests
 ```
 
 ## Technical setup

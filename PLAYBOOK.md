@@ -30,14 +30,21 @@ flowchart LR
 
 | item | o quê |
 |---|---|
-| Python | 3.8 ou mais novo, só a biblioteca padrão (nada de `pip install`) |
+| Python | 3 (o kit pede 3.8 ou mais novo e usa só a biblioteca padrão, nada de `pip install`); testado só em 3.12 |
 | Agente | Claude Code ou Codex (opcional: os prompts abaixo constroem cada arquivo) |
-| Fonte | a transcrição da entrevista com os minutos (a nossa foi feita com o Whisper do inemavox) |
+| Fonte | o vídeo da entrevista (https://www.youtube.com/watch?v=AMhMZsPBm-g) e a transcrição dele com os minutos (passo 2) |
 | Custo | R$ 0 além da sua assinatura da IA (20/12/2026) |
 | Testado em | Linux, Python 3.12.3, 20/12/2026 |
 
 **Termos:** *agente* = IA que trabalha nos seus arquivos e roda comandos, pedindo licença (Claude Code, Codex).
 *CLI* = programa que você usa digitando comandos no terminal. *CSV* = planilha salva como texto, com vírgulas.
+*Whisper* = programa de transcrição de áudio que roda no seu computador. *Prazo* = estimativa que Gates deu,
+contada a partir da entrevista, nunca uma data. *Leitura do INEMA* = a interpretação de quem fez o kit, sempre
+separada do que Gates disse. *Limiar* = o critério de Gates para uma função virar IA (qualidade, velocidade e
+tokens a menos de 10% do salário).
+
+> As conferências com saída exata (`7 True`, `no chat`, 26 testes) supõem o conteúdo deste repo. Se o seu agente
+> escrever um `dados.py` diferente, compare com o arquivo do repo ou copie-o, e siga.
 
 ## 3. A árvore final
 
@@ -66,11 +73,24 @@ flowchart LR
 mkdir -p ~/projetos/2-20-inicio/{kit,tests,exemplo,fonte} && cd ~/projetos/2-20-inicio
 git init
 printf '"""Kit 2·20 Início (INEMA)."""\n' > kit/__init__.py
-printf '__pycache__/\n*.pyc\nminhas-*.csv\n' > .gitignore
+printf '__pycache__/\n*.pyc\nminhas-*.csv\nfonte/*.mp4\nfonte/*.srt\n' > .gitignore
 ```
 - **Conferência:** `python3 -c "import kit; print(kit.__doc__)"` → `Kit 2·20 Início (INEMA).`
 
-### Passo 2 — A fonte única (`kit/dados.py`)
+### Passo 2 — A transcrição com os minutos
+- **Objetivo:** ter o texto da entrevista com o tempo de cada fala, para que nenhuma citação saia de resumo.
+- **Quem:** ⚙️ script (Whisper no seu computador).
+- No INEMA usamos o inemavox (`baixar_v1.py` usa o yt-dlp; `transcrever_v1.py` usa o Whisper). Fora dele, qualquer
+  Whisper serve; o que importa é a saída `.srt` (legenda com tempo).
+```bash
+cd ~/projetos/inemavox
+python baixar_v1.py --url "https://www.youtube.com/watch?v=AMhMZsPBm-g" --outdir ~/projetos/2-20-inicio/fonte --quality 1080p
+python transcrever_v1.py --in ~/projetos/2-20-inicio/fonte/<video>.mp4 --outdir ~/projetos/2-20-inicio/fonte --whisper-model large-v3
+```
+- **Conferência:** `ls ~/projetos/2-20-inicio/fonte/*.srt` → um arquivo; `grep -c " --> " fonte/*.srt` → centenas de
+  trechos com tempo. (O `.gitignore` do passo 1 deixa o vídeo e a transcrição fora do git; publique só o resumo.)
+
+### Passo 3 — A fonte única (`kit/dados.py`)
 - **Objetivo:** pôr TODO o conteúdo num arquivo só: a linha do turmoil, a leitura do INEMA separada, as falas
   sobre a dificuldade de acordar as pessoas, o limiar (qualidade, velocidade, custo), os 3 erros de quem avisa, os 3
   passos do despertador, os 4 perfis, as 5 perguntas do chat → agente, os estágios, as janelas do negócio, as 5
@@ -78,7 +98,7 @@ printf '__pycache__/\n*.pyc\nminhas-*.csv\n' > .gitignore
 - **Quem:** 🤖 Claude Code/Codex, com 🧠 você conferindo cada fala no vídeo.
 - **Prompt:**
 ```text
-Leia a transcrição da entrevista em fonte/ (com os minutos). Crie kit/dados.py com estas constantes:
+Leia a transcrição .srt da entrevista em fonte/ (com os minutos). Crie kit/dados.py com estas constantes:
 FONTE, FONTE_URL; LINHA = lista de dicionários {prazo, o_que, fala, min, quem} com cada prazo que Gates deu
 (fala = trecho EXATO em inglês, min = minuto da fala, quem = "Gates"); LEITURA = a leitura do INEMA em texto,
 dizendo que é leitura e não fala de Gates; DIFICIL_ACORDAR = falas {fala, pt, min} sobre como é difícil convencer
@@ -103,7 +123,7 @@ Não mexa em outros arquivos.
 ```
 - **Conferência:** `python3 -c "from kit.dados import LINHA; print(len(LINHA), all(x['fala'] and x['min'] for x in LINHA))"` → `7 True`
 
-### Passo 3 — A lógica (`kit/nucleo.py`)
+### Passo 4 — A lógica (`kit/nucleo.py`)
 - **Objetivo:** uma função por comando, lendo só de `dados.py`.
 - **Quem:** 🤖 Claude Code/Codex.
 - **Prompt:**
@@ -128,7 +148,7 @@ def mapa(linhas):
 ```
 - **Conferência:** `python3 -c "from kit import nucleo; print(nucleo.avaliar_chat_agente([True,True,False,False,False])['estagio'])"` → `no chat`
 
-### Passo 4 — A CLI (`kit/__main__.py`)
+### Passo 5 — A CLI (`kit/__main__.py`)
 - **Objetivo:** os comandos `linha`, `acordar [--perfil]`, `chat-agente [--respostas]`, `negocio <csv>`,
   `pedido` e `markdown`.
 - **Quem:** 🤖 Claude Code/Codex.
@@ -142,7 +162,7 @@ pedido e markdown. Erro de entrada (respostas erradas, CSV inválido) imprime a 
 - **Conferência:** `python3 -m kit chat-agente --respostas ssnnn | head -1` → `Você está: no chat  (2 de 5)`
   e `python3 -m kit chat-agente --respostas ss; echo $?` → a mensagem de erro e `2`.
 
-### Passo 5 — O exemplo do negócio
+### Passo 6 — O exemplo do negócio
 - **Objetivo:** um CSV fictício para testar o mapa.
 - **Quem:** 🧠 você (ou a IA, a partir do que o seu negócio faz).
 - **Arquivo completo** `exemplo/negocio.csv`:
@@ -157,7 +177,7 @@ Posts e anúncios,tela,n,custo
 ```
 - **Conferência:** `python3 -m kit negocio exemplo/negocio.csv | grep -c "| primeira janela |"` → `2`
 
-### Passo 6 — Os testes
+### Passo 7 — Os testes
 - **Objetivo:** travar o que não pode quebrar: fala e minuto em cada prazo, leitura do INEMA separada, `LINHA.md`
   em dia, os 4 perfis, os estágios, as janelas e os erros do CSV, e o pedido sem número inventado.
 - **Quem:** 🤖 Claude Code/Codex.
@@ -165,35 +185,67 @@ Posts e anúncios,tela,n,custo
 ```text
 Crie tests/test_kit.py com unittest (sem dependências). Teste: cada item de LINHA tem fala e minuto e quem =
 "Gates"; a LEITURA diz que é leitura; LINHA.md é igual a `python3 -m kit markdown`; acordar --perfil gera
-conversa para os 4 perfis e fecha com uma ação; chat-agente dá o estágio certo para 0, 2, 3 e 5 "sins" e sai
-com 2 em resposta inválida; negocio classifica o exemplo nas 4 janelas e dá erro com o número da linha em CSV
+conversa para os 4 perfis e fecha com uma ação; chat-agente dá o estágio certo para 0, 1, 3 e 5 "sins" e sai
+com 2 em resposta inválida; negocio ordena o exemplo da primeira janela até a escolha e dá erro com o número da linha em CSV
 ruim; o relatório traz as 5 perguntas estratégicas; o pedido só cita números que estão em dados.py.
 ```
 - **Arquivo:** `tests/test_kit.py` no repo.
 - **Conferência:** `python3 -m kit markdown > LINHA.md && python3 -m unittest discover -s tests 2>&1 | tail -1` → `OK`
   (26 testes).
 
-### Passo 7 — O README e o guia
+### Passo 8 — O README e o guia
 - **Objetivo:** o README com "O que é", o pedido, "O processo, do início ao fim" e "Instalação técnica"; e a
-  página do guia em `guia/` (PT, `en/`, `es/`), sem nenhum comando.
-- **Quem:** 🤖 Claude Code/Codex pela skill `projetos-landing-guia` do INEMA; 🧠 você aprova.
-- **Conferência:** `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py ~/projetos/2-20-inicio/guia` →
-  `PRONTO` (com o site já publicado, porque ele confere os links).
+  página do guia em `guia/index.html` (com `guia/en/` e `guia/es/`), uma página só, sem nenhum comando.
+- **Quem:** 🤖 Claude Code/Codex; 🧠 você aprova. No INEMA a página sai da skill `projetos-landing-guia`, que copia o
+  modelo de guia da casa; fora dele, peça ao agente uma página HTML única com CSS e JS dentro dela.
+- **Prompt (fora do INEMA):**
+```text
+Escreva README.md com: "O que é" (3 a 5 frases simples), o pedido de `python3 -m kit pedido`, a tabela "O processo,
+do início ao fim" (passo, o quê, comando, quem) e "Instalação técnica" (pré-requisito, testes, tabela de arquivos).
+Depois crie guia/index.html: uma página só, sem comandos, que explica o kit para quem não programa e traz o
+pedido com um botão Copiar. Use só o que está em kit/dados.py.
+```
+- **Conferência:** `grep -c "O processo, do início ao fim" README.md` → `1` e `grep -c "python3 -m" guia/index.html` → `0`.
 
-### Passo 8 — Publicar
+### Passo 9 — Publicar
 - **Objetivo:** o kit no GitHub e o guia no GitHub Pages, publicado por GitHub Actions.
-- **Quem:** 🧠 você.
+- **Quem:** 🧠 você (com o `gh`, a ferramenta do GitHub no terminal, já logado).
+- **Arquivo completo** `.github/workflows/pages.yml` (publica a raiz do repo a cada push na `main`):
+```yaml
+name: Deploy static site to Pages
+on:
+  push: { branches: [main, master] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: '.' }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+```
 ```bash
-git add -A && git commit -m "kit 2-20-inicio" && git push
+touch .nojekyll
+git add -A && git commit -m "kit 2-20-inicio"
+gh repo create <conta>/2-20-inicio --public --source . --push
 gh api -X POST repos/<conta>/2-20-inicio/pages -f build_type=workflow
 ```
-  O arquivo `.github/workflows/pages.yml` faz o deploy a cada push na `main`.
 - **Conferência:** `curl -s -o /dev/null -w "%{http_code}" https://<conta>.github.io/2-20-inicio/guia/` → `200`
 
 ## 5. Agendamento e monitoramento
 
 O kit não roda sozinho: é uma consulta que você faz. O único "agendamento" é humano: **refazer
-`python3 -m kit chat-agente` daqui a 3 meses** (passo 8 do README) e reabrir o mapa quando o negócio mudar. Se a
+`python3 -m kit chat-agente` daqui a 3 meses** (passo 8 da tabela do README) e reabrir o mapa quando o negócio mudar. Se a
 fonte ganhar fala nova (outra entrevista), ela entra em `dados.py` com o minuto, e `python3 -m kit markdown >
 LINHA.md` atualiza a linha; o teste de `LINHA.md` avisa se você esquecer.
 
@@ -204,7 +256,7 @@ LINHA.md` atualiza a linha; o teste de `LINHA.md` avisa se você esquecer.
 | teste de `LINHA.md` falha | mudou `dados.py` e não regenerou | `python3 -m kit markdown > LINHA.md` |
 | `erro: linha 3: tipo 'digital' inválido (use tela, fisico ou relacao)` | tipo fora da lista | use `tela`, `fisico` ou `relacao` (o kit já ignora maiúsculas e espaços nas pontas) |
 | fala citada não bate com o vídeo | trecho copiado de resumo, não da transcrição | confira no minuto e troque em `dados.py` (em 20/12/2026 três falas foram corrigidas assim, com a transcrição do Whisper) |
-| `ModuleNotFoundError: kit` | comando rodado fora da raiz do repo | `cd` para a pasta do kit antes |
+| `/usr/bin/python3: No module named kit` | comando rodado fora da raiz do repo | `cd` para a pasta do kit antes |
 
 ## 7. Próximos passos
 
