@@ -17,6 +17,8 @@ com Python 3.
 
 Guia completo (landing + passo a passo): **https://inematds.github.io/2-20-inicio/guia/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=tjeFT0ODMTI
+
 ## 🛠️ Construir do zero
 
 Da pasta vazia ao kit funcionando, com os prompts para o Claude Code ou o Codex: **[PLAYBOOK.md](PLAYBOOK.md)**.

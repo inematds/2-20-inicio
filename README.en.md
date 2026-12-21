@@ -17,6 +17,8 @@ commands with Python 3, with no programming required.
 
 Full guide (landing page + walkthrough) at **https://inematds.github.io/2-20-inicio/guia/en/**
 
+🎬 Video: https://www.youtube.com/watch?v=tjeFT0ODMTI
+
 ## 🛠️ Build from scratch
 
 Go from an empty folder to a working kit with prompts for Claude Code or Codex in **[PLAYBOOK.md](PLAYBOOK.md) (in Portuguese)**.
