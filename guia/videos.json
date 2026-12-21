@@ -1,4 +1,15 @@
 {
  "versao": 1,
- "videos": []
+ "videos": [
+  {
+   "id": "tjeFT0ODMTI",
+   "titulo": "Bill Gates: até 20 anos de turbulência. Você está se preparando para 2 anos ou para 20?",
+   "data": "2026-12-21",
+   "canal": "",
+   "tipo": "explicativo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "fonte": "manual"
+  }
+ ]
 }
