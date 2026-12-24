@@ -29,6 +29,27 @@ In the guide, the "Copy the prompt" button copies the text for you to paste into
 (if you have the kit, you can also see it with `python3 -m kit pedido`). The prompt asks about your work or business one question at a time and gives you a 7-day action and a
 30-day plan. The full text is also in the guide, where you can use the "Copy" button.
 
+## What’s in the kit
+
+This kit helps you understand what AI could change about your work and your business, give the people around you a heads-up, and decide what to do next. Here’s what you get:
+
+**The main pieces**
+
+- **[The prompt you paste into your AI tool](kit/nucleo.py)**: gets your AI tool to ask about your work one question at a time and give you one action to take within 7 days and a 30-day plan.
+- **[The turmoil timeline (in Portuguese)](LINHA.md)**: shows 7 time estimates from the interview, each with an English quote and a timestamp, and presents INEMA’s take separately.
+- **[The wake-up call](kit/nucleo.py)**: shows 3 common mistakes when giving someone a heads-up, 3 steps to do it better, and one action they can take within 7 days.
+- **[The 5-minute conversations](kit/dados.py)**: give you ready-to-use conversations for 4 kinds of people: a business owner, an office worker, a family member, and a student.
+- **[The chat or agent test](kit/nucleo.py)**: asks 5 yes-or-no questions, shows which of the 4 stages you’re in, and tells you what to do next.
+- **[The business map](kit/nucleo.py)**: reads your list of business functions and shows when each might change, with one business question to ask and one action to take in the next 30 days.
+- **[The 5 strategic questions](kit/dados.py)**: round out the map by helping you make decisions about value, staffing, continuity, dependencies, and timing.
+
+**What else is included**
+
+- **[The sample spreadsheet](exemplo/negocio.csv)**: includes 6 functions from a fictional business so you can try the map and then replace them with your own.
+- **[The interview summary](fonte/Bill_Gates_Turmoil_INEMA.pdf)**: collects the predictions behind the kit in a 6-page PDF in Portuguese.
+- **[The playbook (in Portuguese)](PLAYBOOK.md)**: shows you how to build the kit from scratch in 9 steps, with ready-to-use AI prompts and instructions for checking each step.
+- **[The automated tests](tests/test_kit.py)**: run 26 checks to verify that each time estimate has a quote and a timestamp and that the chat or agent test, the conversations, and the business map produce the expected results.
+
 ---
 
 ## The process from start to finish

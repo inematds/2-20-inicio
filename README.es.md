@@ -29,6 +29,27 @@ En la guía, el botón "Copiar la instrucción" copia el texto para pegarlo en C
 (si tienes el kit, también la ves con `python3 -m kit pedido`). La instrucción hace preguntas sobre tu trabajo o negocio, una por una, y te propone una acción de 7 días y un plan
 de 30. El texto completo también está en la guía, con el botón «Copiar».
 
+## Qué incluye el kit
+
+Este kit te ayuda a entender qué puede cambiar la IA en tu trabajo y en tu negocio, avisar a quienes te rodean y elegir el siguiente paso. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[La instrucción que pegas en tu IA](kit/nucleo.py)**: le indica a la IA que te haga preguntas sobre tu trabajo de una en una y que proponga una acción para los próximos 7 días y un plan de 30 días.
+- **[El calendario de la turbulencia (en portugués)](LINHA.md)**: muestra 7 plazos que Gates estima en la entrevista, cada uno con sus palabras en inglés y el minuto en que las dice, y presenta por separado la interpretación del INEMA.
+- **[El despertador](kit/nucleo.py)**: muestra 3 errores al dar el aviso, 3 pasos para avisar sin alarmar y una acción que la persona puede hacer esa semana.
+- **[Las conversaciones de 5 minutos](kit/dados.py)**: traen frases listas para hablar con 4 tipos de personas: alguien que tiene un negocio, alguien que trabaja en una oficina, un familiar o un estudiante.
+- **[La prueba «chat o agente»](kit/nucleo.py)**: te hace 5 preguntas de sí o no, te dice en cuál de las 4 etapas estás y te indica el siguiente paso.
+- **[El mapa del negocio](kit/nucleo.py)**: lee la lista de funciones de tu negocio y te muestra cuándo podría cambiar cada una, qué pregunta estratégica conviene hacerse y qué acción puedes tomar en los próximos 30 días.
+- **[Las 5 preguntas estratégicas](kit/dados.py)**: completan el mapa y te ayudan a decidir sobre el valor, el equipo, la continuidad, la dependencia y el tiempo.
+
+**Qué más incluye**
+
+- **[La hoja de cálculo de ejemplo](exemplo/negocio.csv)**: trae 6 funciones de un negocio ficticio para que pruebes el mapa y luego pongas las de tu negocio.
+- **[El resumen de la entrevista](fonte/Bill_Gates_Turmoil_INEMA.pdf)**: reúne en un PDF de 6 páginas en portugués las predicciones que dieron origen al kit.
+- **[El playbook (en portugués)](PLAYBOOK.md)**: te enseña a construir el kit desde cero en 9 pasos, con instrucciones listas para pegar en tu IA y formas de comprobar cada etapa.
+- **[Las pruebas automatizadas](tests/test_kit.py)**: hacen 26 comprobaciones para verificar que cada plazo incluya la cita y el minuto, y que la prueba, las conversaciones y el mapa den los resultados esperados.
+
 ---
 
 ## El proceso, de principio a fin

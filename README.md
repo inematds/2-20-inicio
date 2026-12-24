@@ -29,6 +29,27 @@ No guia, o botão "Copiar o pedido" copia o texto para você colar no Claude, no
 (quem tem o kit também o vê com `python3 -m kit pedido`). O pedido faz as perguntas sobre o seu trabalho ou negócio, uma de cada vez, e entrega uma ação de 7 dias e um plano
 de 30. O texto completo também está no guia, com o botão "Copiar".
 
+## O que vem no kit
+
+Este kit serve para você entender o que a IA pode mudar no seu trabalho e no seu negócio, avisar quem está perto e escolher o próximo passo. Para isso, você recebe:
+
+**As peças principais**
+
+- **[O pedido para colar na sua IA](kit/nucleo.py)**: faz a IA perguntar sobre o seu trabalho, uma coisa por vez, e pede uma ação de 7 dias e um plano de 30.
+- **[A linha do turmoil](LINHA.md)**: mostra 7 prazos estimados na entrevista, cada um com a fala em inglês e o minuto, e separa a leitura do INEMA.
+- **[O despertador](kit/nucleo.py)**: mostra 3 erros de quem avisa, 3 passos para avisar melhor e uma ação para a pessoa fazer na semana.
+- **[As conversas de 5 minutos](kit/dados.py)**: trazem falas prontas para 4 perfis: dono de negócio, quem trabalha em escritório, família e estudante.
+- **[O teste chat ou agente](kit/nucleo.py)**: faz 5 perguntas de sim ou não, diz em qual de 4 estágios você está e aponta o próximo passo.
+- **[O mapa do negócio](kit/nucleo.py)**: lê a lista de funções do seu negócio e mostra quando cada uma tende a mudar, uma pergunta e uma ação de 30 dias.
+- **[As 5 perguntas estratégicas](kit/dados.py)**: fecham o mapa com o que decidir sobre valor, equipe, continuidade, dependência e tempo.
+
+**O que vem junto**
+
+- **[A planilha de exemplo](exemplo/negocio.csv)**: traz 6 funções de um negócio fictício para você testar o mapa e trocar pelas suas.
+- **[O resumo da entrevista](fonte/Bill_Gates_Turmoil_INEMA.pdf)**: reúne em um PDF de 6 páginas, em português, as previsões que deram origem ao kit.
+- **[O playbook](PLAYBOOK.md)**: ensina a construir o kit do zero, em 9 passos, com pedidos prontos para a IA e como conferir cada etapa.
+- **[Os testes automáticos](tests/test_kit.py)**: conferem em 26 checagens se os prazos têm fala e minuto e se o teste, as conversas e o mapa respondem certo.
+
 ---
 
 ## O processo, do início ao fim
