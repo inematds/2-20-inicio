@@ -29,6 +29,13 @@ In the guide, the "Copy the prompt" button copies the text for you to paste into
 (if you have the kit, you can also see it with `python3 -m kit pedido`). The prompt asks about your work or business one question at a time and gives you a 7-day action and a
 30-day plan. The full text is also in the guide, where you can use the "Copy" button.
 
+## How much it costs
+
+The guide and the kit are free. The ready-made prompt works in any AI chatbot, free or paid version. If you subscribe to an AI tool, it counts toward your plan's usage limit. For subscription pricing, check the official website. The kit doesn't charge for use.
+
+- **🧠 AI:** Asks the questions from the prompt you pasted, builds the 7-day action and the 30-day plan, and helps you list what your business does. Counts toward your plan's usage limit.
+- **⚙️ Software, no AI:** Shows the estimates, the chat or agent test, the ready-made conversations, and the business map. Runs with Python on your computer, without using any AI.
+
 ## What’s in the kit
 
 This kit helps you understand what AI could change about your work and your business, give the people around you a heads-up, and decide what to do next. Here’s what you get:

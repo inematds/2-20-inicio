@@ -29,6 +29,13 @@ No guia, o botão "Copiar o pedido" copia o texto para você colar no Claude, no
 (quem tem o kit também o vê com `python3 -m kit pedido`). O pedido faz as perguntas sobre o seu trabalho ou negócio, uma de cada vez, e entrega uma ação de 7 dias e um plano
 de 30. O texto completo também está no guia, com o botão "Copiar".
 
+## Quanto custa
+
+O guia e o kit são grátis. O pedido pronto funciona numa IA de conversa, na versão grátis ou paga. Se você assina uma IA, ele gasta o limite do seu plano. Para preços de assinatura, confira o preço no site oficial. O kit não cobra por uso.
+
+- **🧠 IA:** Faz as perguntas do pedido colado, monta a ação de 7 dias e o plano de 30, e ajuda a listar as funções do negócio. Gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Mostra os prazos, o teste chat ou agente, as conversas prontas e o mapa do negócio. Roda com Python no seu computador, sem gastar IA.
+
 ## O que vem no kit
 
 Este kit serve para você entender o que a IA pode mudar no seu trabalho e no seu negócio, avisar quem está perto e escolher o próximo passo. Para isso, você recebe:

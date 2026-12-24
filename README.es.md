@@ -29,6 +29,13 @@ En la guía, el botón "Copiar la instrucción" copia el texto para pegarlo en C
 (si tienes el kit, también la ves con `python3 -m kit pedido`). La instrucción hace preguntas sobre tu trabajo o negocio, una por una, y te propone una acción de 7 días y un plan
 de 30. El texto completo también está en la guía, con el botón «Copiar».
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. La instrucción lista funciona en una IA conversacional, en su versión gratuita o de pago. Si estás suscrito a una IA, consume el límite de tu plan. Para los precios de suscripción, consulta el precio en el sitio oficial. El kit no cobra por uso.
+
+- **🧠 IA:** Hace las preguntas de la instrucción que pegaste, arma la acción de 7 días y el plan de 30, y te ayuda a listar las funciones del negocio. Consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** Muestra los plazos, la prueba chat o agente, las conversaciones listas y el mapa del negocio. Se ejecuta con Python en tu computadora, sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a entender qué puede cambiar la IA en tu trabajo y en tu negocio, avisar a quienes te rodean y elegir el siguiente paso. Para eso, recibes lo siguiente:
